@@ -1,0 +1,34 @@
+[
+  {
+    "inputs": [{ "internalType": "uint256", "name": "proposalId_", "type": "uint256" }],
+    "name": "getProposalInfo",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "address", "name": "proposalSMT", "type": "address" },
+          { "internalType": "uint8", "name": "status", "type": "uint8" },
+          {
+            "components": [
+              { "internalType": "uint64", "name": "startTimestamp", "type": "uint64" },
+              { "internalType": "uint64", "name": "duration", "type": "uint64" },
+              { "internalType": "uint256", "name": "multichoice", "type": "uint256" },
+              { "internalType": "uint256[]", "name": "acceptedOptions", "type": "uint256[]" },
+              { "internalType": "string", "name": "description", "type": "string" },
+              { "internalType": "address[]", "name": "votingWhitelist", "type": "address[]" },
+              { "internalType": "bytes[]", "name": "votingWhitelistData", "type": "bytes[]" }
+            ],
+            "internalType": "struct ProposalsState.ProposalConfig",
+            "name": "config",
+            "type": "tuple"
+          },
+          { "internalType": "uint256[8][]", "name": "votingResults", "type": "uint256[8][]" }
+        ],
+        "internalType": "struct ProposalsState.ProposalInfo",
+        "name": "info_",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

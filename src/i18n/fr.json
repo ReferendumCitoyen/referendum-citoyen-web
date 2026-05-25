@@ -1,0 +1,47 @@
+{
+  "app": {
+    "title": "Référendum Citoyen",
+    "tagline": "Résultats des scrutins Rarimo"
+  },
+  "sections": {
+    "current": "Scrutins en cours",
+    "upcoming": "Scrutins à venir",
+    "past": "Scrutins terminés",
+    "unsorted": "Chargement"
+  },
+  "card": {
+    "starts": "Début",
+    "ends": "Fin",
+    "votingNotStarted": "Le vote n'a pas encore commencé.",
+    "noResults": "—",
+    "totalVotes": "{{count}} votes",
+    "winner": "Gagnant"
+  },
+  "status": {
+    "upcoming": "À venir",
+    "current": "En cours",
+    "past": "Terminé"
+  },
+  "actions": {
+    "refresh": "Rafraîchir",
+    "retry": "Réessayer",
+    "toggleTheme": "Basculer le thème",
+    "toggleLanguage": "Switch to English",
+    "downloadApk": "Télécharger l'APK",
+    "iosComingSoon": "Bientôt sur l'App Store",
+    "androidComingSoon": "Bientôt sur Google Play"
+  },
+  "download": {
+    "title": "Télécharger l'application",
+    "intro": "Pour voter, installez l'application Référendum Citoyen sur votre téléphone."
+  },
+  "errors": {
+    "loadAll": "Impossible de charger les scrutins. Vérifiez votre connexion et réessayez.",
+    "loadSome": "{{count}} scrutin(s) n'ont pas pu être chargés.",
+    "cardLoad": "Chargement impossible.",
+    "stale": "Données mises en cache — dernière mise à jour : {{when}}"
+  },
+  "image": {
+    "missing": "Image indisponible"
+  }
+}

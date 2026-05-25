@@ -1,0 +1,47 @@
+{
+  "app": {
+    "title": "Citizen Referendum",
+    "tagline": "Rarimo vote results"
+  },
+  "sections": {
+    "current": "Current votes",
+    "upcoming": "Upcoming votes",
+    "past": "Past votes",
+    "unsorted": "Loading"
+  },
+  "card": {
+    "starts": "Starts",
+    "ends": "Ends",
+    "votingNotStarted": "Voting has not started yet.",
+    "noResults": "—",
+    "totalVotes": "{{count}} votes",
+    "winner": "Winner"
+  },
+  "status": {
+    "upcoming": "Upcoming",
+    "current": "Open",
+    "past": "Closed"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Passer en français",
+    "downloadApk": "Download APK",
+    "iosComingSoon": "Coming soon on the App Store",
+    "androidComingSoon": "Coming soon on Google Play"
+  },
+  "download": {
+    "title": "Download the app",
+    "intro": "To cast a vote, install the Citizen Referendum app on your phone."
+  },
+  "errors": {
+    "loadAll": "Couldn't load any proposals. Check your connection and retry.",
+    "loadSome": "{{count}} proposal(s) failed to load.",
+    "cardLoad": "Failed to load.",
+    "stale": "Cached data — last updated: {{when}}"
+  },
+  "image": {
+    "missing": "Image unavailable"
+  }
+}
