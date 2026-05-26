@@ -14,7 +14,10 @@
     "ends": "Fin",
     "votingNotStarted": "Le vote n'a pas encore commencé.",
     "noResults": "—",
-    "totalVotes": "{{count}} votes",
+    "voters_one": "{{formatted}} votant",
+    "voters_other": "{{formatted}} votants",
+    "votesAvailable_one": "{{formatted}} disponible",
+    "votesAvailable_other": "{{formatted}} disponibles",
     "winner": "Gagnant"
   },
   "status": {
