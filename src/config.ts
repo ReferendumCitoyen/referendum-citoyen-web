@@ -13,3 +13,6 @@ export const APK_URL =
 
 export const REPO_URL =
   'https://github.com/owner/referendum-citoyen-web';
+
+export const RELAYER_BASE =
+  'https://api.freedomtool.org/integrations/proof-verification-relayer';
