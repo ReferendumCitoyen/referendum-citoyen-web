@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tallyQuestion } from './results';
+import { tallyQuestion, totalVoters } from './results';
 
 describe('tallyQuestion', () => {
   it('returns counts and percentages for a non-zero question', () => {
@@ -40,5 +40,23 @@ describe('tallyQuestion', () => {
     const tally = tallyQuestion([5n, 5n], ['A', 'B']);
     expect(tally.options[0].rank).toBe(1);
     expect(tally.options[1].rank).toBe(2);
+  });
+});
+
+describe('totalVoters', () => {
+  it('sums variant counts for a single-question poll', () => {
+    expect(totalVoters([[10n, 30n, 60n]])).toBe(100);
+  });
+
+  it('returns the max question total when questions differ', () => {
+    expect(totalVoters([[5n, 5n], [3n, 2n, 1n]])).toBe(10);
+  });
+
+  it('returns 0 for no questions', () => {
+    expect(totalVoters([])).toBe(0);
+  });
+
+  it('returns 0 when all counts are zero', () => {
+    expect(totalVoters([[0n, 0n]])).toBe(0);
   });
 });

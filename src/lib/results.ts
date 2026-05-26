@@ -41,3 +41,14 @@ export function tallyQuestion(
   const winnerIndex = total === 0n ? null : ordered[0].i;
   return { total, options, winnerIndex };
 }
+
+export function totalVoters(
+  votingResults: readonly (readonly bigint[])[],
+): number {
+  let max = 0n;
+  for (const row of votingResults) {
+    const sum = row.reduce((acc, c) => acc + c, 0n);
+    if (sum > max) max = sum;
+  }
+  return Number(max);
+}
