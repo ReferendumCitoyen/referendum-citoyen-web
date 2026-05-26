@@ -3,6 +3,7 @@ import { IPFS_GATEWAY } from '../config';
 import { classifyStatus, nowSeconds } from '../lib/status';
 import { ImageWithSpinner } from './ImageWithSpinner';
 import { ResultsBars } from './ResultsBars';
+import { totalVoters } from '../lib/results';
 import { Spinner } from './Spinner';
 import { ClockIcon, PlayIcon, CheckIcon, AlertIcon } from '../icons';
 import { IconButton } from './IconButton';
@@ -58,6 +59,9 @@ export function ProposalCard({ id, state, locale, onRetry }: Props) {
   const startMs = Number(data.startTimestamp) * 1000;
   const endMs = Number(data.startTimestamp + data.duration) * 1000;
   const hasImage = Boolean(data.imageCID);
+  const numberFmt = new Intl.NumberFormat(locale);
+  const voters = totalVoters(data.votingResults);
+  const showRemaining = status !== 'past' && data.remainingVotes !== undefined;
 
   return (
     <article className="proposal-card">
@@ -81,6 +85,18 @@ export function ProposalCard({ id, state, locale, onRetry }: Props) {
           <p className="proposal-dates">
             {t('card.starts')}: {dateFmt.format(new Date(startMs))} · {t('card.ends')}:{' '}
             {dateFmt.format(new Date(endMs))}
+          </p>
+          <p className="proposal-stats">
+            <span aria-hidden>👥</span>
+            <span>
+              {t('card.voters', { count: voters, formatted: numberFmt.format(voters) })}
+              {showRemaining
+                ? ` · ${t('card.votesAvailable', {
+                    count: data.remainingVotes,
+                    formatted: numberFmt.format(data.remainingVotes!),
+                  })}`
+                : ''}
+            </span>
           </p>
           {data.description && (
             <p className="proposal-description">{data.description}</p>
