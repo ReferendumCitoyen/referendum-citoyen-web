@@ -22,6 +22,7 @@ export interface ProposalInfo {
   questions: ProposalQuestion[];
   rankingBased: boolean;
   votingResults: bigint[][];
+  remainingVotes?: number;
 }
 
 export type ProposalStatus = 'upcoming' | 'current' | 'past';

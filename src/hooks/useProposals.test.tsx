@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { useProposals } from './useProposals';
 import * as rarimo from '../lib/rarimo';
+import * as relayer from '../lib/relayer';
 import type { ProposalInfo } from '../types/proposal';
 
 function mkProposal(id: string, overrides: Partial<ProposalInfo> = {}): ProposalInfo {
@@ -23,6 +24,7 @@ describe('useProposals', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.useFakeTimers();
+    vi.spyOn(relayer, 'getRemainingVotes').mockResolvedValue(0);
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -56,6 +58,22 @@ describe('useProposals', () => {
       await vi.runOnlyPendingTimersAsync();
     });
     expect(result.current.byId.get('49')?.status).toBe('error');
+  });
+
+  it('leaves the card ready with remainingVotes undefined when the relayer fails', async () => {
+    vi.spyOn(rarimo, 'getProposalInfo').mockImplementation(async (id) => mkProposal(id));
+    vi.spyOn(relayer, 'getRemainingVotes').mockRejectedValue(new Error('relayer down'));
+
+    const { result } = renderHook(() => useProposals(['49']));
+    await act(async () => {
+      await vi.runOnlyPendingTimersAsync();
+    });
+
+    const state = result.current.byId.get('49');
+    expect(state?.status).toBe('ready');
+    if (state?.status === 'ready') {
+      expect(state.data.remainingVotes).toBeUndefined();
+    }
   });
 
   it('preserves ready data when a background refresh fails', async () => {

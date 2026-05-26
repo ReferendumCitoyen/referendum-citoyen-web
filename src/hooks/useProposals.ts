@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { POLL_INTERVAL_MS } from '../config';
 import { readCache, writeCache } from '../lib/cache';
 import { getProposalInfo } from '../lib/rarimo';
+import { getRemainingVotes } from '../lib/relayer';
 import type { ProposalInfo, ProposalState } from '../types/proposal';
 
 export interface UseProposalsResult {
@@ -54,7 +55,16 @@ export function useProposals(ids: readonly string[]): UseProposalsResult {
     });
 
     const settled = await Promise.allSettled(
-      stableIdsRef.current.map((id) => getProposalInfo(id).then((data) => ({ id, data }))),
+      stableIdsRef.current.map((id) =>
+        Promise.all([
+          getProposalInfo(id),
+          // Relayer is best-effort: a failure must not fail the card.
+          getRemainingVotes(id).catch(() => undefined),
+        ]).then(([data, remainingVotes]) => ({
+          id,
+          data: { ...data, remainingVotes },
+        })),
+      ),
     );
 
     setById((prev) => {
