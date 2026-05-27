@@ -9,7 +9,7 @@ export const POLL_INTERVAL_MS = 20_000;
 export const CACHE_TTL_MS = 10 * 60 * 1000;
 
 export const APK_URL =
-  'https://github.com/owner/referendum-citoyen-react-native/releases/latest/download/referendum-citoyen.apk';
+  'https://github.com/ReferendumCitoyen/referendum-citoyen-react-native/releases/latest';
 
 export const REPO_URL =
   'https://github.com/owner/referendum-citoyen-web';
