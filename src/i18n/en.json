@@ -46,5 +46,8 @@
   },
   "image": {
     "missing": "Image unavailable"
+  },
+  "footer": {
+    "license": "Source code licensed under"
   }
 }

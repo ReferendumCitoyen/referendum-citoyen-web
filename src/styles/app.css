@@ -266,3 +266,12 @@ h3 { font-size: 1.125rem; }
 .tooltip-wrap:focus-within [role='tooltip'] {
   opacity: 1;
 }
+
+.app-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+}
