@@ -1,4 +1,4 @@
-export const ALLOWED_IDS = ['49', '48', '47', '25'] as const;
+export const ALLOWED_IDS = ['50'] as const;
 
 export const RPC_URL = 'https://l2.rarimo.com';
 export const IPFS_GATEWAY = 'https://ipfs.rarimo.com/ipfs/';
