@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { APK_URL } from '../config';
+import { APK_URL, PLAY_STORE_URL } from '../config';
 import { AndroidIcon, AppleIcon, DownloadIcon } from '../icons';
 import { IconButton } from './IconButton';
 
@@ -17,9 +17,19 @@ export function DownloadSection() {
           <IconButton label={t('actions.iosComingSoon')} disabled>
             <AppleIcon />
           </IconButton>
-          <IconButton label={t('actions.androidComingSoon')} disabled>
-            <AndroidIcon />
-          </IconButton>
+          <span className="tooltip-wrap">
+            <a
+              className="icon-btn"
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t('actions.getOnGooglePlay')}
+              title={t('actions.getOnGooglePlay')}
+            >
+              <AndroidIcon />
+            </a>
+            <span role="tooltip">{t('actions.getOnGooglePlay')}</span>
+          </span>
         </div>
       </div>
     </section>

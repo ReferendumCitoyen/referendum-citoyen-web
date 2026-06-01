@@ -11,6 +11,9 @@ export const CACHE_TTL_MS = 10 * 60 * 1000;
 export const APK_URL =
   'https://github.com/ReferendumCitoyen/referendum-citoyen-react-native/releases/latest';
 
+export const PLAY_STORE_URL =
+  'https://play.google.com/store/apps/details?id=fr.referendumcitoyen.app';
+
 export const REPO_URL =
   'https://github.com/owner/referendum-citoyen-web';
 

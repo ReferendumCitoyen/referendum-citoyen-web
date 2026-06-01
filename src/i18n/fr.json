@@ -32,7 +32,8 @@
     "toggleLanguage": "Switch to English",
     "downloadApk": "Télécharger l'APK",
     "iosComingSoon": "Bientôt sur l'App Store",
-    "androidComingSoon": "Bientôt sur Google Play"
+    "androidComingSoon": "Bientôt sur Google Play",
+    "getOnGooglePlay": "Disponible sur Google Play"
   },
   "download": {
     "title": "Télécharger l'application",
