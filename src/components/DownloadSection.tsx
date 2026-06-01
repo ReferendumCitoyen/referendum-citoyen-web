@@ -1,10 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { APK_URL, PLAY_STORE_URL } from '../config';
-import { AndroidIcon, AppleIcon, DownloadIcon } from '../icons';
+import { AppleIcon, DownloadIcon } from '../icons';
 import { IconButton } from './IconButton';
 
 export function DownloadSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const playBadge =
+    `${import.meta.env.BASE_URL}google-play-badge-${
+      i18n.language === 'en' ? 'en' : 'fr'
+    }.svg`;
   return (
     <section className="section">
       <h2>{t('download.title')}</h2>
@@ -17,19 +21,15 @@ export function DownloadSection() {
           <IconButton label={t('actions.iosComingSoon')} disabled>
             <AppleIcon />
           </IconButton>
-          <span className="tooltip-wrap">
-            <a
-              className="icon-btn"
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t('actions.getOnGooglePlay')}
-              title={t('actions.getOnGooglePlay')}
-            >
-              <AndroidIcon />
-            </a>
-            <span role="tooltip">{t('actions.getOnGooglePlay')}</span>
-          </span>
+          <a
+            className="btn-badge"
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('actions.getOnGooglePlay')}
+          >
+            <img src={playBadge} alt={t('actions.getOnGooglePlay')} />
+          </a>
         </div>
       </div>
     </section>
