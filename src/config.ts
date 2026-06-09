@@ -14,6 +14,9 @@ export const APK_URL =
 export const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=fr.referendumcitoyen.app';
 
+export const APP_STORE_URL =
+  'https://apps.apple.com/gb/app/r%C3%A9f%C3%A9rendum-citoyen/id6777138213';
+
 export const REPO_URL =
   'https://github.com/owner/referendum-citoyen-web';
 

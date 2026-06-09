@@ -1,14 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { APK_URL, PLAY_STORE_URL } from '../config';
-import { AppleIcon, DownloadIcon } from '../icons';
-import { IconButton } from './IconButton';
+import { APK_URL, APP_STORE_URL, PLAY_STORE_URL } from '../config';
+import { DownloadIcon } from '../icons';
 
 export function DownloadSection() {
   const { t, i18n } = useTranslation();
+  const lang = i18n.language === 'en' ? 'en' : 'fr';
   const playBadge =
-    `${import.meta.env.BASE_URL}google-play-badge-${
-      i18n.language === 'en' ? 'en' : 'fr'
-    }.svg`;
+    `${import.meta.env.BASE_URL}google-play-badge-${lang}.svg`;
+  const appStoreBadge = `${import.meta.env.BASE_URL}app-store-badge-${lang}.svg`;
   return (
     <section className="section">
       <h2>{t('download.title')}</h2>
@@ -18,9 +17,15 @@ export function DownloadSection() {
           <a className="btn-primary" href={APK_URL} rel="noreferrer">
             <DownloadIcon /> {t('actions.downloadApk')}
           </a>
-          <IconButton label={t('actions.iosComingSoon')} disabled>
-            <AppleIcon />
-          </IconButton>
+          <a
+            className="btn-badge"
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('actions.getOnAppStore')}
+          >
+            <img src={appStoreBadge} alt={t('actions.getOnAppStore')} />
+          </a>
           <a
             className="btn-badge"
             href={PLAY_STORE_URL}

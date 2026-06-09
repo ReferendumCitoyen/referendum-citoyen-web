@@ -33,7 +33,8 @@
     "downloadApk": "Download APK",
     "iosComingSoon": "Coming soon on the App Store",
     "androidComingSoon": "Coming soon on Google Play",
-    "getOnGooglePlay": "Get it on Google Play"
+    "getOnGooglePlay": "Get it on Google Play",
+    "getOnAppStore": "Download on the App Store"
   },
   "download": {
     "title": "Download the app",
